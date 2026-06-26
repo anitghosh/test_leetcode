@@ -1,23 +1,31 @@
 package com.anit;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 class Test {
+    static int[] values = {1,4,5,9,10,40,50,90,100,400,500,900,1000};
+    static String[] symbols = {"I","IV","V","IX","X","XL","L","XC","C","CD","D","CM","M"};
     public static void main(String[] args) {
-        String word = "ABCSaafdseef";//-->BCSfdsf-->fsdfSCB
-        StringBuilder result = new StringBuilder();
-        Set<Character> vowels = new HashSet<>();
-        vowels.addAll(new ArrayList<>(Arrays.asList('A','E','I','O','U','a','e','i','o','u')));
-        for(char c : word.toCharArray()){
-            if(!vowels.contains(c)){
-                result.append(c);
-            }
-        }
-        String res = result.reverse().toString();
-        System.out.println(Character.isLetterOrDigit(')'););
 
+
+        List<String> result = intToRoman(Arrays.asList(999,2,455,190));//CCXXXIV
+
+        System.out.println(result);
+    }
+
+    private static List<String> intToRoman(List<Integer> i) {
+        StringBuilder res = null;
+        List<String> r = new ArrayList<>();
+        for (Integer a : i) {
+            res = new StringBuilder();
+            for (int k= values.length-1; k>=0 ;k--){
+                while (a>=values[k]){
+                    a-=values[k];
+                    res.append(symbols[k]);
+                }
+            }
+            r.add(res.toString());
+        }
+        return r;
     }
 }
